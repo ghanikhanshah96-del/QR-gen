@@ -21,10 +21,6 @@ export default function robots() {
         allow: '/',
       },
       {
-        userAgent: 'Mediapartners-Google',
-        allow: '/',
-      },
-      {
         userAgent: 'Google-Display-Ads-Bot',
         allow: '/',
       },

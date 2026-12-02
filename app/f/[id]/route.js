@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 
-// A route handler, not a page: it skips the root layout, so no Analytics or AdSense can
-// load here and read the decryption key in the URL fragment.
+// A route handler, not a page: it skips the root layout, so no Analytics or other
+// third-party script can load here and read the decryption key in the URL fragment.
 
 const STYLES = `
 :root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--ink:#14181f;--muted:#5b6472;--line:#dfe3e9;--accent:#2563eb;--bad:#b42318}

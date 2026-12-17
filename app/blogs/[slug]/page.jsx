@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { BLOGS, getBlogBySlug, formatBlogDate } from '@/content/blogs';
+import { BLOGS, getBlogBySlug, formatBlogDate, getPostAuthor } from '@/content/blogs';
+import { authorHref } from '@/content/authors';
 import { getToolById } from '@/content/tools';
 import { SITE } from '@/lib/config';
 import TocScrollSpy from '@/components/TocScrollSpy';
@@ -134,6 +135,8 @@ export default async function BlogPostPage({ params }) {
 
   const tool = getToolById(post.toolId);
   const { intro, sections } = splitSections(post.content);
+  const author = getPostAuthor(post);
+  const authorUrl = authorHref(author);
   const minutes = Math.max(1, Math.round(stripTags(post.content).split(' ').length / 220));
   const faqSection = sections.find((s) => isFaq(s.heading));
   const ctaHref = tool ? `/${tool.dir}/` : '/';
@@ -148,7 +151,7 @@ export default async function BlogPostPage({ params }) {
       datePublished: post.date,
       dateModified: post.updated || post.date,
       image: post.image ? `${SITE.url}${post.image.og}` : undefined,
-      author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+      author: { '@type': 'Organization', name: author.name, url: `${SITE.url}${authorUrl}` },
       publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
       mainEntityOfPage: `${SITE.url}/blogs/${post.slug}/`,
     },
@@ -195,12 +198,17 @@ export default async function BlogPostPage({ params }) {
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-600 dark:text-ink-300 sm:text-lg">{post.description}</p>
               <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-500 dark:text-ink-400">
-                <span className="inline-flex items-center gap-2">
-                  <span className="grid size-7 place-items-center rounded-full bg-brand-600 text-[11px] font-bold text-white dark:bg-brand-500 dark:text-ink-950">
-                    GQ
+                <Link href={authorUrl} className="group inline-flex items-center gap-2" rel="author">
+                  <span
+                    className="grid size-7 place-items-center rounded-full bg-brand-600 text-[11px] font-bold text-white dark:bg-brand-500 dark:text-ink-950"
+                    aria-hidden="true"
+                  >
+                    {author.initials}
                   </span>
-                  <span className="font-medium text-ink-700 dark:text-ink-200">{SITE.name}</span>
-                </span>
+                  <span className="font-medium text-ink-700 underline-offset-2 group-hover:text-brand-700 group-hover:underline dark:text-ink-200 dark:group-hover:text-brand-300">
+                    By {author.name}
+                  </span>
+                </Link>
                 <span aria-hidden="true">•</span>
                 <span>
                   Published <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
@@ -326,7 +334,11 @@ export default async function BlogPostPage({ params }) {
                   <Link className="font-semibold text-brand-800 underline dark:text-brand-300" href="/editorial-policy.html">
                     Editorial Policy
                   </Link>
-                  . Learn more{' '}
+                  . See{' '}
+                  <Link className="font-semibold text-brand-800 underline dark:text-brand-300" href={authorUrl} rel="author">
+                    all articles by {author.name}
+                  </Link>
+                  , or learn more{' '}
                   <Link className="font-semibold text-brand-800 underline dark:text-brand-300" href="/about.html">
                     about GenerateQRFast
                   </Link>

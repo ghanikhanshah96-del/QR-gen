@@ -1,8 +1,9 @@
 import { SITE } from '@/lib/config';
 import { TOOLS } from '@/content/tools';
 import { GUIDES } from '@/content/guides';
-import { BLOGS } from '@/content/blogs';
+import { BLOGS, getBlogsByAuthor } from '@/content/blogs';
 import { LEGAL_PAGES } from '@/content/legal';
+import { AUTHORS } from '@/content/authors';
 
 export const dynamic = 'force-static';
 
@@ -36,6 +37,10 @@ export default function sitemap() {
     ...GUIDES.map((g) => ({ url: `${base}/guides/${g.dir}/`, lastModified: iso(g.updated) })),
     { url: `${base}/blogs/`, lastModified: iso(latest(BLOGS.map(blogDate))) },
     ...BLOGS.map((b) => ({ url: `${base}/blogs/${b.slug}/`, lastModified: iso(blogDate(b)) })),
+    ...AUTHORS.map((a) => ({
+      url: `${base}/authors/${a.slug}/`,
+      lastModified: iso(latest(getBlogsByAuthor(a.slug).map(blogDate))),
+    })),
     ...LEGAL_PAGES.map((p) => ({ url: `${base}/${p.file}`, lastModified: legalDate(p.updated) })),
   ];
 }

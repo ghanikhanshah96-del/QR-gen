@@ -854,7 +854,18 @@ const POSTS = [
   },
 ];
 
+import { DEFAULT_AUTHOR, getAuthor } from './authors.js';
+
 export const BLOGS = POSTS;
+
+/** The author record for a post (falls back to the default author). */
+export function getPostAuthor(post) {
+  return getAuthor(post.author || DEFAULT_AUTHOR);
+}
+
+export function getBlogsByAuthor(slug) {
+  return BLOGS.filter((b) => (b.author || DEFAULT_AUTHOR) === slug);
+}
 
 export const BLOG_CATEGORIES = [...new Set(POSTS.map((post) => post.category))];
 

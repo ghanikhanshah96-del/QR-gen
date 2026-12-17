@@ -71,7 +71,8 @@ function FeaturedCard({ post }) {
   );
 }
 
-function PostCard({ post }) {
+export function PostCard({ post, headingLevel = 'h2' }) {
+  const Heading = headingLevel;
   return (
     <article className="group panel flex h-full flex-col overflow-hidden">
       <Link href={href(post)} className="block aspect-[1200/630] overflow-hidden">
@@ -79,11 +80,11 @@ function PostCard({ post }) {
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <Meta post={post} />
-        <h2 className="mt-2 text-lg font-semibold leading-snug tracking-tight text-ink-950 dark:text-white">
+        <Heading className="mt-2 text-lg font-semibold leading-snug tracking-tight text-ink-950 dark:text-white">
           <Link href={href(post)} className="transition hover:text-brand-700 dark:hover:text-brand-300">
             {post.heading}
           </Link>
-        </h2>
+        </Heading>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600 dark:text-ink-300">{post.excerpt}</p>
         <Link href={href(post)} className="blog-read-more mt-4 w-fit">
           Read more

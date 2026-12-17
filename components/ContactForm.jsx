@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { SITE } from '@/lib/config';
+import { CONTACT_CATEGORIES } from '@/lib/contact-categories';
+import { trackEvent } from '@/lib/privacy/analytics';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const LIMITS = { name: 100, email: 254, message: 2000 };
@@ -20,7 +22,7 @@ function validate({ name, email, message }) {
  * Contact form. Posts to app/api/contact (server), which emails the message via Resend.
  */
 export default function ContactForm() {
-  const [values, setValues] = useState({ name: '', email: '', message: '' });
+  const [values, setValues] = useState({ name: '', email: '', message: '', category: CONTACT_CATEGORIES[0] });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [serverError, setServerError] = useState('');
@@ -28,7 +30,7 @@ export default function ContactForm() {
 
   function update(field) {
     return (e) => {
-      const value = e.target.value.slice(0, LIMITS[field]);
+      const value = LIMITS[field] ? e.target.value.slice(0, LIMITS[field]) : e.target.value;
       setValues((v) => ({ ...v, [field]: value }));
       if (errors[field]) setErrors((err) => ({ ...err, [field]: undefined }));
     };
@@ -55,7 +57,8 @@ export default function ContactForm() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Your message could not be sent. Please try again.');
       setStatus('sent');
-      setValues({ name: '', email: '', message: '' });
+      trackEvent('contact_form_submitted', { contact_category: values.category });
+      setValues({ name: '', email: '', message: '', category: CONTACT_CATEGORIES[0] });
     } catch (err) {
       setServerError(err.message || 'Your message could not be sent. Please try again.');
       setStatus('error');
@@ -118,6 +121,22 @@ export default function ContactForm() {
             </p>
           ) : null}
         </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <label className="field-label" htmlFor="contact-category">
+          Topic
+        </label>
+        <select id="contact-category" className="field-input" value={values.category} onChange={update('category')}>
+          {CONTACT_CATEGORIES.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+        {values.category === 'Uploaded File Removal' ? (
+          <p className="text-xs text-ink-500 dark:text-ink-400">Include the QR code link of the file you want removed.</p>
+        ) : null}
       </div>
 
       <div className="space-y-1.5">

@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/privacy/analytics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
@@ -65,6 +66,7 @@ export default function QrRepairApp() {
       const out = await repairAndDecode(canvas, setStep);
       if (!out.ok) {
         setPhase('failed');
+        trackEvent('qr_repair_failed');
         return;
       }
       if (!out.text) {
@@ -79,6 +81,7 @@ export default function QrRepairApp() {
       const lvl = String(out.ecLevel || '').toUpperCase();
       if (['L', 'M', 'Q', 'H'].includes(lvl)) setDesign((d) => ({ ...d, ecc: lvl }));
       setPhase('done');
+      trackEvent('qr_repair_success');
     } catch (err) {
       console.error('QR repair failed', err);
       setPhase('error');

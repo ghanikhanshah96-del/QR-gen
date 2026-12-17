@@ -31,6 +31,14 @@ function Meta({ post }) {
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-500 dark:text-ink-400">
       <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+      {post.updated && post.updated !== post.date ? (
+        <>
+          <span aria-hidden="true">•</span>
+          <span>
+            Updated <time dateTime={post.updated}>{formatBlogDate(post.updated)}</time>
+          </span>
+        </>
+      ) : null}
       <span aria-hidden="true">•</span>
       <span>{post.category}</span>
     </div>
@@ -120,8 +128,10 @@ export default function BlogIndexClient() {
               <h1 className="font-display text-3xl font-semibold tracking-tight text-ink-950 dark:text-white sm:text-4xl">
                 GenerateQRFast Blog
               </h1>
-              <p className="mt-2 max-w-xl text-base text-ink-600 dark:text-ink-300 sm:text-lg">
-                Guides and tips for creating, sharing, and scanning QR codes safely.
+              <p className="mt-2 max-w-2xl text-base text-ink-600 dark:text-ink-300 sm:text-lg">
+                Explore practical QR code tutorials, troubleshooting instructions, security advice, and real-world
+                examples. Our articles explain how to create, scan, share, print, and maintain QR codes using supported
+                devices and GenerateQRFast tools.
               </p>
             </div>
             <label className="blog-search w-full lg:w-72" htmlFor="blog-search">

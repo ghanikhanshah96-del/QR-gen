@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { CONTACT_CATEGORIES } from '@/lib/contact-categories';
 
 /**
  * Contact form endpoint (runs on the server — the Resend key never reaches the browser).
@@ -48,6 +49,7 @@ export async function POST(request) {
   const name = String(data?.name ?? '').trim().slice(0, LIMITS.name);
   const email = String(data?.email ?? '').trim().slice(0, LIMITS.email);
   const message = String(data?.message ?? '').trim().slice(0, LIMITS.message);
+  const category = CONTACT_CATEGORIES.includes(data?.category) ? data.category : CONTACT_CATEGORIES[0];
 
   if (!name || !email || !message) return json({ error: 'Please fill in your name, email, and message.' }, 400);
   if (!EMAIL_RE.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
@@ -67,9 +69,9 @@ export async function POST(request) {
     from: CONTACT_FROM_EMAIL || 'GenerateQRFast <onboarding@resend.dev>',
     to: CONTACT_TO_EMAIL,
     replyTo: email,
-    subject: `Contact form: ${name.replace(/[\r\n]+/g, ' ')}`,
-    text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    html: `<p><strong>Name:</strong> ${escapeHtml(name)}<br /><strong>Email:</strong> ${escapeHtml(email)}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
+    subject: `[${category}] Contact form: ${name.replace(/[\r\n]+/g, ' ')}`,
+    text: `Topic: ${category}\nName: ${name}\nEmail: ${email}\n\n${message}`,
+    html: `<p><strong>Topic:</strong> ${escapeHtml(category)}<br /><strong>Name:</strong> ${escapeHtml(name)}<br /><strong>Email:</strong> ${escapeHtml(email)}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
   });
 
   if (error) {

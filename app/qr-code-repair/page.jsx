@@ -3,6 +3,8 @@ import QrRepairApp from '@/components/QrRepairApp';
 import ToolArticle from '@/components/ToolArticle';
 import FaqList from '@/components/FaqList';
 import ToolGrid from '@/components/ToolGrid';
+import JsonLd from '@/components/JsonLd';
+import { abs, breadcrumb, ORGANIZATION } from '@/lib/structured-data';
 
 export const metadata = {
   title: { absolute: 'QR Code Repair – Fix Blurry or Damaged QR Codes Free | GenerateQRFast' },
@@ -50,14 +52,29 @@ const ARTICLE = [
       'Every QR code includes extra backup data called error correction. It lets a scanner recover the content even when part of the code is missing or unclear.',
       {
         cards: [
-          { title: 'Level L', body: 'Recovers about 7% damage.' },
-          { title: 'Level M', body: 'Recovers about 15% damage.' },
-          { title: 'Level Q', body: 'Recovers about 25% damage.' },
-          { title: 'Level H', body: 'Recovers about 30% damage.' },
+          { title: 'Level L', body: 'Recovers about 7% of codewords.' },
+          { title: 'Level M', body: 'Recovers about 15% of codewords.' },
+          { title: 'Level Q', body: 'Recovers about 25% of codewords.' },
+          { title: 'Level H', body: 'Recovers about 30% of codewords.' },
         ],
       },
       'Repair works best on codes that are blurry, small, low in contrast, rotated, or lightly damaged. If a large part of the code is torn off, covered, or missing, the information may be lost, and no tool can bring it back.',
       { note: 'Tip: if you know what the code should contain, you can always create a new QR code with our free generator.' },
+    ],
+  },
+  {
+    heading: 'When Can a QR Code Be Repaired?',
+    blocks: [
+      'QR code repair may help when an existing code is blurry, faded, poorly contrasted, or partially damaged but still contains enough readable information.',
+      'If the original payload can be recovered, a new QR image can be generated from that information.',
+      'Repair is not guaranteed when important parts of the QR pattern are missing or the encoded data can no longer be decoded. A repaired QR code also cannot restore a website or file destination that is no longer available.',
+      'Always scan the resulting code and verify its contents before replacing the original.',
+      {
+        links: [
+          { href: '/guides/qr-code-error-correction/', label: 'QR Code Error Correction' },
+          { href: '/guides/qr-code-printing-guide/', label: 'QR Code Printing Guide' },
+        ],
+      },
     ],
   },
   {
@@ -73,7 +90,7 @@ const ARTICLE = [
         'Heavy JPEG compression',
         'Light code on a dark background',
       ],
-      'QR Code Repair is designed to handle all of these. For the best result, upload the clearest version of the image you have.',
+      'QR Code Repair can often help with these problems, but recovery is not guaranteed. For the best result, upload the clearest version of the image you have.',
     ],
   },
   {
@@ -133,6 +150,21 @@ const FAQS = [
 export default function QrRepairPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumb([{ name: 'QR Code Repair', path: '/qr-code-repair/' }]),
+          {
+            '@type': 'WebApplication',
+            name: 'QR Code Repair',
+            url: abs('/qr-code-repair/'),
+            applicationCategory: 'UtilitiesApplication',
+            operatingSystem: 'Any (runs in a web browser)',
+            isAccessibleForFree: true,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+            publisher: ORGANIZATION,
+          },
+        ]}
+      />
       <section className="site-container pt-8 sm:pt-12">
         <nav className="text-sm text-ink-500" aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2">

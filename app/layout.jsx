@@ -60,9 +60,26 @@ const themeInitScript = `
 
 const GA_ID = 'G-RVQW9V2HX9';
 
+// EEA, UK and Switzerland: Google requires consent before ad/analytics storage there. These
+// defaults are updated by Google's consent message (AdSense Privacy & messaging, a
+// Google-certified CMP) once the visitor makes a choice. Elsewhere Google's defaults apply.
+const CONSENT_REGIONS = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU',
+  'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+];
+
 const gaInitScript = `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    region: ${JSON.stringify(CONSENT_REGIONS)},
+    wait_for_update: 500
+  });
   gtag('js', new Date());
   gtag('config', '${GA_ID}');
 `;

@@ -4,6 +4,8 @@ import ToolArticle from '@/components/ToolArticle';
 import FaqList from '@/components/FaqList';
 import { HOME } from '@/content/home';
 import { getToolById } from '@/content/tools';
+import JsonLd from '@/components/JsonLd';
+import { ORGANIZATION, WEBSITE } from '@/lib/structured-data';
 
 export const metadata = {
   title: { absolute: `Free QR Code Generator Online | GenerateQRFast` },
@@ -15,6 +17,7 @@ export const metadata = {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={[WEBSITE, ORGANIZATION]} />
       <section className="site-container pt-6 sm:pt-8">
         <div className="animate-rise-in">
           <h1 className="text-2xl font-bold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{HOME.h1}</h1>

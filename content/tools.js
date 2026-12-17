@@ -2,6 +2,7 @@ export const TOOLS = [
   {
     id: 'url',
     dir: 'url-qr-code',
+    updated: '2026-12-17',
     title: 'Free URL QR Code Generator – Turn Links Into QR Codes | GenerateQRFast',
     h1: 'URL QR Code Generator',
     description:
@@ -52,6 +53,7 @@ export const TOOLS = [
   {
     id: 'text',
     dir: 'text-qr-code-generator',
+    updated: '2026-12-17',
     title: 'Free Text QR Code Generator – Convert Text to QR Code | GenerateQRFast',
     h1: 'Text QR Code Generator',
     description:
@@ -98,6 +100,7 @@ export const TOOLS = [
   {
     id: 'wifi',
     dir: 'wifi-qr-code-generator',
+    updated: '2026-12-17',
     title: 'Free WiFi QR Code Generator – Share WiFi Instantly | GenerateQRFast',
     h1: 'WiFi QR Code Generator',
     description:
@@ -152,6 +155,7 @@ export const TOOLS = [
   {
     id: 'whatsapp',
     dir: 'whatsapp-qr-code-generator',
+    updated: '2026-12-17',
     title: 'Free WhatsApp QR Code Generator – Create QR Code | GenerateQRFast',
     h1: 'WhatsApp QR Code Generator',
     description:
@@ -202,6 +206,7 @@ export const TOOLS = [
   {
     id: 'google-review',
     dir: 'google-review-qr-code-generator',
+    updated: '2026-12-17',
     title: 'Free Google Review QR Code Generator for Your Business | GenerateQRFast',
     h1: 'Google Review QR Code Generator',
     description:
@@ -248,6 +253,7 @@ export const TOOLS = [
   {
     id: 'vcard',
     dir: 'vcard-qr-code-generator',
+    updated: '2026-12-17',
     title: 'Free vCard QR Code Generator – Share Contact Details | GenerateQRFast',
     h1: 'vCard QR Code Generator',
     description:
@@ -294,6 +300,7 @@ export const TOOLS = [
   {
     id: 'email',
     dir: 'email-qr-code-generator',
+    updated: '2026-12-17',
     title: 'Free Email QR Code Generator – Create Email QR Codes | GenerateQRFast',
     h1: 'Email QR Code Generator',
     description:
@@ -336,6 +343,7 @@ export const TOOLS = [
   {
     id: 'sms',
     dir: 'sms-qr-code-generator',
+    updated: '2026-12-17',
     title: 'Free SMS QR Code Generator – Create Text Message QR | GenerateQRFast',
     h1: 'SMS QR Code Generator',
     description:
@@ -378,12 +386,13 @@ export const TOOLS = [
   {
     id: 'phone',
     dir: 'qr-code-generator-phone-number',
+    updated: '2026-12-17',
     title: 'Free QR Code Generator for Phone Number – Scan to Call | GenerateQRFast',
     h1: 'Phone Number QR Code Generator',
     description:
       'Create a free phone number QR code that opens the dialer for quick calls. Generate, test, and download.',
     intro:
-      'Turn your phone number into a scan-to-call QR code. People can scan and call you quickly from posters, vehicles, signs, or service materials.',
+      'Turn your phone number into a QR code that opens the phone dialer. People can scan it from posters, vehicles, signs, or service materials and choose whether to call.',
     instructions: [
       'Enter a phone number with country code.',
       'Generate the QR code and scan it to confirm the dialer opens with the correct number.',
@@ -401,7 +410,7 @@ export const TOOLS = [
       },
       {
         q: 'Can a QR code open the phone dialer?',
-        a: 'Yes. On most mobile devices, scanning offers to call the encoded number.',
+        a: 'Yes. On most mobile devices, scanning opens the dialer or a call prompt with the encoded number. The exact behavior depends on the device and scanner app.',
       },
       {
         q: 'Does the QR code automatically make a call?',
@@ -420,12 +429,13 @@ export const TOOLS = [
   {
     id: 'image',
     dir: 'image-to-qr-code',
+    updated: '2026-12-17',
     title: 'Free Image to QR Code Generator – Convert Photos to QR | GenerateQRFast',
     h1: 'Image to QR Code Generator',
     description:
       'Turn an image or photo into a QR code. Add your image, generate the code, test it, and download it for sharing.',
     intro:
-      'Convert an image to a QR code for free. Upload a photo for an encrypted link that does not expire, or paste your own image URL. GenerateQRFast encodes that https link in the QR, not the image bytes.',
+      'Convert an image to a QR code for free. Upload a photo (encrypted in your browser, up to 15 MB) or paste your own image URL. GenerateQRFast encodes that https link in the QR, not the image itself.',
     instructions: [
       'Upload an image (PNG, JPG, WebP, GIF, SVG) or paste a public https URL.',
       'Confirm the public image link appears in the form.',
@@ -447,7 +457,7 @@ export const TOOLS = [
       },
       {
         q: 'Does an uploaded image QR expire?',
-        a: 'No. Uploaded images have a link that does not expire. If you paste your own image link instead, the QR code works for as long as that link stays online.',
+        a: 'Uploaded images currently have no scheduled expiration, but continued availability cannot be guaranteed, so keep a backup. If you paste your own image link instead, the QR code works for as long as that link stays online.',
       },
       {
         q: 'What kind of links work best?',
@@ -458,14 +468,15 @@ export const TOOLS = [
   {
     id: 'video',
     dir: 'video-to-qr-code',
+    updated: '2026-12-17',
     title: 'Free Video to QR Code Generator – Create Video QR Codes | GenerateQRFast',
     h1: 'Video to QR Code Generator',
     description:
       'Turn a video or video link into a QR code. Generate, test, download, and share your video QR code free.',
     intro:
-      'Convert a video to a QR code for free. Upload a short video for an encrypted link that does not expire, or paste a YouTube, Vimeo, or Drive link — the QR opens that link because video files are too large to embed inside a QR.',
+      'Convert a video to a QR code for free. Upload a short video (encrypted in your browser, up to 50 MB) or paste a YouTube, Vimeo, or Drive link. The QR opens that link because video files are too large to embed inside a QR.',
     instructions: [
-      'Paste a YouTube, Vimeo, or Drive link (permanent), or upload MP4/WebM/MOV up to 50 MB (encrypted, does not expire).',
+      'Paste a YouTube, Vimeo, or Drive link, or upload an MP4, WebM, or MOV video up to 50 MB (encrypted in your browser).',
       'Confirm the public URL appears in the form.',
       'Customize the design.',
       'Download and share — no watermark.',
@@ -485,7 +496,7 @@ export const TOOLS = [
       },
       {
         q: 'Can I turn an MP4 file into a QR code?',
-        a: 'You can upload an MP4 up to 50 MB for an encrypted link that does not expire, or host it on YouTube, Vimeo, or Drive and paste that link. The QR stores the link, not the whole video.',
+        a: 'You can upload an MP4 up to 50 MB (encrypted in your browser), or host it on YouTube, Vimeo, or Drive and paste that link. The QR stores the link, not the whole video.',
       },
       {
         q: 'Is the whole video stored inside the QR code?',
@@ -497,13 +508,14 @@ export const TOOLS = [
       },
       {
         q: 'Does a video QR code expire?',
-        a: 'The QR graphic does not expire because of GenerateQRFast, but it still needs a valid video destination URL to remain useful.',
+        a: 'The static QR pattern has no built-in expiration date, but it still needs its video destination to stay available. Uploaded videos currently have no scheduled expiration, but uninterrupted hosting cannot be guaranteed.',
       },
     ],
   },
   {
     id: 'file',
     dir: 'file-qr-code',
+    updated: '2026-12-17',
     title: 'Free File QR Code Generator – Turn Documents Into QR Codes | GenerateQRFast',
     h1: 'File QR Code Generator',
     description:
@@ -532,7 +544,7 @@ export const TOOLS = [
       },
       {
         q: 'Do uploaded files expire?',
-        a: 'No. Uploaded files have a link that does not expire. If you paste your own link instead, the QR code works for as long as that link stays online.',
+        a: 'Uploaded files currently have no scheduled expiration, but we cannot guarantee indefinite storage or uninterrupted access, so keep a backup. If you paste your own link instead, the QR code works for as long as that link stays online.',
       },
       {
         q: 'Can I use a Google Drive or Dropbox link?',

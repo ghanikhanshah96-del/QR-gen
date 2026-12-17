@@ -26,6 +26,7 @@ export async function generateMetadata({ params }) {
       description: post.description,
       url: `/blogs/${post.slug}/`,
       publishedTime: post.date,
+      modifiedTime: post.updated || post.date,
       images: post.image ? [{ url: post.image.og, width: post.image.width, height: post.image.height, alt: post.image.alt }] : [],
     },
     twitter: {
@@ -145,6 +146,7 @@ export default async function BlogPostPage({ params }) {
       headline: post.heading,
       description: post.description,
       datePublished: post.date,
+      dateModified: post.updated || post.date,
       image: post.image ? `${SITE.url}${post.image.og}` : undefined,
       author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
       publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
@@ -200,7 +202,17 @@ export default async function BlogPostPage({ params }) {
                   <span className="font-medium text-ink-700 dark:text-ink-200">{SITE.name}</span>
                 </span>
                 <span aria-hidden="true">•</span>
-                <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+                <span>
+                  Published <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+                </span>
+                {post.updated && post.updated !== post.date ? (
+                  <>
+                    <span aria-hidden="true">•</span>
+                    <span>
+                      Updated <time dateTime={post.updated}>{formatBlogDate(post.updated)}</time>
+                    </span>
+                  </>
+                ) : null}
                 <span aria-hidden="true">•</span>
                 <span>{minutes} min read</span>
               </div>
@@ -288,6 +300,40 @@ export default async function BlogPostPage({ params }) {
                 <SectionCard key={s.id} section={s} num={i + 1} />
               )
             )}
+
+            <aside className="panel flex flex-col gap-4 p-6 sm:flex-row sm:p-8" aria-labelledby="about-publisher">
+              <span
+                className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white dark:bg-brand-500 dark:text-ink-950"
+                aria-hidden="true"
+              >
+                GQ
+              </span>
+              <div className="space-y-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
+                <h2 id="about-publisher" className="text-lg font-semibold text-ink-950 dark:text-white">
+                  About GenerateQRFast
+                </h2>
+                <p>
+                  GenerateQRFast publishes practical QR code tutorials and educational resources to help users create,
+                  scan, share, and print QR codes. Our content covers QR code technology, privacy considerations,
+                  troubleshooting, and practical applications.
+                </p>
+                <p>
+                  For questions or corrections, please{' '}
+                  <Link className="font-semibold text-brand-800 underline dark:text-brand-300" href="/contact.html">
+                    contact our team
+                  </Link>{' '}
+                  or review our{' '}
+                  <Link className="font-semibold text-brand-800 underline dark:text-brand-300" href="/editorial-policy.html">
+                    Editorial Policy
+                  </Link>
+                  . Learn more{' '}
+                  <Link className="font-semibold text-brand-800 underline dark:text-brand-300" href="/about.html">
+                    about GenerateQRFast
+                  </Link>
+                  .
+                </p>
+              </div>
+            </aside>
           </div>
         </div>
       </div>

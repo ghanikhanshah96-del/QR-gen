@@ -698,6 +698,43 @@
     background-size: 0.8rem;
   }
 
+  /* FAQ page accordions (native <details>, so keyboard and screen readers work by default). */
+  .legal-prose .faq-group {
+    @apply space-y-3;
+  }
+
+  .legal-prose details {
+    @apply rounded-xl border transition;
+    border-color: var(--border);
+    background: var(--surface-soft);
+  }
+
+  .legal-prose summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-3.5 font-semibold text-ink-950
+      dark:text-white;
+  }
+
+  .legal-prose summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .legal-prose summary::after {
+    content: '+';
+    @apply shrink-0 text-xl font-normal leading-none text-brand-700 dark:text-brand-300;
+  }
+
+  .legal-prose details[open] > summary::after {
+    content: '\2212';
+  }
+
+  .legal-prose summary:focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 dark:ring-offset-ink-950;
+  }
+
+  .legal-prose details > div {
+    @apply space-y-3 px-4 pb-4 text-sm leading-relaxed;
+  }
+
   .preview-header {
     @apply border-b px-5 py-3.5;
     border-color: var(--border);

@@ -14,6 +14,9 @@ import TocScrollSpy from '@/components/TocScrollSpy';
  * - { note: string | string[] }  highlighted callout (flows, example labels, sample values)
  * - { chips: [...] }             short example phrases shown as quoted pills
  * - { h3: string }               sub-heading inside a section
+ * - { html: string }             paragraph with inline links (trusted site content only)
+ * - { table: { head: [...], rows: [[...]] } }  comparison table (cells may contain links as html)
+ * - { links: [{ href, label }] } "Related" link row
  * variant: 'tips' renders each paragraph as a numbered tip card
  */
 
@@ -125,6 +128,57 @@ function Chips({ items }) {
   );
 }
 
+const linkClass =
+  '[&_a]:font-semibold [&_a]:text-brand-800 [&_a]:underline hover:[&_a]:text-brand-700 dark:[&_a]:text-brand-300 dark:hover:[&_a]:text-brand-200';
+
+function Table({ head, rows }) {
+  return (
+    <div className="overflow-x-auto rounded-lg border" style={{ borderColor: 'var(--border)' }}>
+      <table className={`w-full min-w-[28rem] text-left text-sm ${linkClass}`}>
+        <thead style={{ background: 'var(--surface-soft)' }}>
+          <tr>
+            {head.map((h) => (
+              <th key={h} scope="col" className="px-4 py-2.5 font-semibold text-ink-950 dark:text-white">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i} className="border-t" style={{ borderColor: 'var(--border)' }}>
+              {row.map((cell, j) => (
+                <td
+                  key={j}
+                  className="px-4 py-2.5 align-top text-ink-700 dark:text-ink-300"
+                  dangerouslySetInnerHTML={{ __html: cell }}
+                />
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function RelatedLinks({ items }) {
+  return (
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+      <span className="font-semibold text-ink-950 dark:text-white">Related:</span>
+      {items.map((l) => (
+        <a
+          key={l.href}
+          href={l.href}
+          className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1 font-semibold text-brand-800 hover:bg-brand-100 dark:border-brand-800 dark:bg-brand-950/60 dark:text-brand-200"
+        >
+          {l.label}
+        </a>
+      ))}
+    </p>
+  );
+}
+
 function Block({ block, lead = false, compact = false }) {
   if (typeof block === 'string') {
     if (compact) return <p>{block}</p>;
@@ -145,6 +199,16 @@ function Block({ block, lead = false, compact = false }) {
   if (block.cards) return <Cards items={block.cards} />;
   if (block.note) return <Note lines={block.note} compact={compact} />;
   if (block.chips) return <Chips items={block.chips} />;
+  if (block.html) {
+    return (
+      <p
+        className={`${compact ? '' : 'leading-relaxed text-ink-600 dark:text-ink-300'} ${linkClass}`}
+        dangerouslySetInnerHTML={{ __html: block.html }}
+      />
+    );
+  }
+  if (block.table) return <Table head={block.table.head} rows={block.table.rows} />;
+  if (block.links) return <RelatedLinks items={block.links} />;
   if (block.h3) {
     return (
       <h3 className="pt-2 text-lg font-semibold tracking-tight text-ink-950 dark:text-white">

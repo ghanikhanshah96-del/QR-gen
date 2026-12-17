@@ -92,7 +92,7 @@ export async function GET() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <title>Shared file | GenerateQRFast</title>
 <style nonce="${nonce}">${STYLES}</style>
 </head>
@@ -113,7 +113,7 @@ export async function GET() {
       // no-transform stops Cloudflare injecting its Web Analytics script into this page.
       'Cache-Control': 'no-store, no-transform',
       'Referrer-Policy': 'no-referrer',
-      'X-Robots-Tag': 'noindex',
+      'X-Robots-Tag': 'noindex, nofollow',
       'X-Content-Type-Options': 'nosniff',
       'Content-Security-Policy': [
         "default-src 'none'",

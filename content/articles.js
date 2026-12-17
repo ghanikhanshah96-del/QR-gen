@@ -40,6 +40,28 @@ export const ARTICLES = {
       ],
     },
     {
+      "heading": "Practical Example: Creating a QR Code for a Website",
+      "blocks": [
+        "Suppose you want visitors to open a business contact page without typing its address. Enter a URL such as https://example.com/contact into the generator, customize the QR code if needed, and download the image.",
+        {
+          "note": [
+            "Sample input: https://example.com/contact",
+            "Generated output: a QR code that encodes that exact address",
+            "Expected scanning result: the phone offers to open https://example.com/contact in the browser"
+          ]
+        },
+        "Scan the generated code and confirm that it opens the correct address. If the website later moves to a different URL, create a new static QR code or maintain a redirect from the original address.",
+        {
+          "links": [
+            {
+              "href": "/blogs/how-to-make-a-qr-code-for-a-link/",
+              "label": "How to Make a QR Code for a Link"
+            }
+          ]
+        }
+      ]
+    },
+    {
       heading: 'Tips for Creating a Reliable URL QR Code',
       variant: 'tips',
       blocks: [
@@ -127,6 +149,27 @@ export const ARTICLES = {
         "In many cases, a compatible device can read that text without opening an online destination. The exact scanning experience depends on the phone or QR reader being used.",
         "This is one of the main differences between a text QR code and a URL QR code.",
       ],
+    },
+    {
+      "heading": "Try a Sample Text QR Code",
+      "blocks": [
+        "You can encode a short message such as:",
+        {
+          "chips": [
+            "Welcome! Please check in at the reception desk."
+          ]
+        },
+        "A compatible scanner can display this information directly without opening a website. Internet access is generally unnecessary when the encoded content consists only of plain text.",
+        "Longer messages produce more complex QR patterns, which may require a larger display or print size. Keep instructions concise when creating codes for small labels.",
+        {
+          "links": [
+            {
+              "href": "/guides/how-qr-codes-work/",
+              "label": "How QR Codes Work"
+            }
+          ]
+        }
+      ]
     },
     {
       heading: "How Much Text Can a QR Code Hold?",
@@ -258,6 +301,34 @@ export const ARTICLES = {
       ],
     },
     {
+      "heading": "Example: Creating a Guest Wi-Fi QR Code",
+      "blocks": [
+        "A café or office can create a QR code for a separate guest wireless network.",
+        "Example network settings:",
+        {
+          "note": [
+            "Network name: DemoGuestWiFi",
+            "Security type: WPA/WPA2, where applicable",
+            "Password: ExampleGuest123"
+          ]
+        },
+        "These are demonstration details only. Replace them with the settings of your own authorized guest network.",
+        "After generating the code, test it with a compatible phone. Remember that a Wi-Fi QR code contains network connection information that can be decoded by other people. Avoid publishing credentials for private administrative or internal business networks.",
+        {
+          "links": [
+            {
+              "href": "/blogs/how-to-scan-a-wifi-qr-code/",
+              "label": "How to Scan a WiFi QR Code"
+            },
+            {
+              "href": "/blogs/how-to-share-wifi-password-with-qr-code/",
+              "label": "How to Share WiFi Password With QR Code"
+            }
+          ]
+        }
+      ]
+    },
+    {
       heading: "What Makes a Good WiFi QR Code Generator?",
       blocks: [
         "For most users, the best WiFi QR code generator is one that keeps the process simple and clearly separates the network name, password, and security settings.",
@@ -346,21 +417,25 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "Add a Pre-Filled WhatsApp Message",
-      blocks: [
-        "A pre-filled message can make the first step easier for the person scanning your code.",
-        "Instead of opening an empty conversation, the user can see a prepared message that they can review, edit, and send.",
-        "For example:",
+      "heading": "WhatsApp QR Codes With Pre-Filled Messages",
+      "blocks": [
+        "A WhatsApp QR code can open a conversation with a selected recipient and optionally prepare a message.",
+        "For example, a customer support team could use the message:",
         {
-          cards: [
-            { title: "Restaurant", body: "“I’d like to book a table.”" },
-            { title: "Online seller", body: "“I have a question about this product.”" },
-            { title: "Service business", body: "“I’d like to request a quote.”" },
-            { title: "Event organizer", body: "“I’d like more information about the event.”" },
-          ],
+          "chips": [
+            "Hello, I need help with my order."
+          ]
         },
-        "Keep the message short and relevant. The goal is to make starting the conversation easier, not to write the entire conversation for the customer.",
-      ],
+        "The message is prepared for the person scanning the code. It is not automatically sent. Always test the generated QR code to confirm that it opens the intended recipient and displays the correct message.",
+        {
+          "links": [
+            {
+              "href": "/blogs/whatsapp-link-generator-qr-code/",
+              "label": "WhatsApp Link Generator QR Code Guide"
+            }
+          ]
+        }
+      ]
     },
     {
       heading: "Where Can You Use a WhatsApp QR Code?",
@@ -561,13 +636,28 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "Ask for Honest Reviews, Not Positive Reviews",
-      blocks: [
-        "Businesses should ask customers for genuine feedback rather than trying to influence the rating they leave.",
-        "Do not offer money, discounts, free products, gifts, or other rewards in exchange for reviews.",
-        "You should also avoid requesting reviews only from customers you expect to leave positive feedback while discouraging unhappy customers from reviewing.",
-        "A good review request gives every real customer the same opportunity to share an honest experience.",
-      ],
+      "heading": "Request Genuine Customer Reviews",
+      "blocks": [
+        "A Google Review QR code makes it easier for customers to find your business review page.",
+        "Invite customers to share honest feedback based on their genuine experiences. Do not offer payments, discounts, gifts, or other incentives in exchange for reviews. Do not selectively request reviews from customers who are expected to leave positive ratings, or discourage negative feedback.",
+        "Use a neutral call to action such as:",
+        {
+          "chips": [
+            "Scan to share your experience."
+          ]
+        },
+        {
+          "html": "Google permits businesses to request genuine reviews but prohibits incentivized reviews and selectively soliciting positive reviews. See the official <a href=\"https://support.google.com/business/answer/2622994\" target=\"_blank\" rel=\"noopener noreferrer\">Google Business Profile review policies</a>."
+        },
+        {
+          "links": [
+            {
+              "href": "/blogs/qr-code-for-google-reviews/",
+              "label": "How to Create a QR Code for Google Reviews"
+            }
+          ]
+        }
+      ]
     },
     {
       heading: "Can I Offer a Discount for Scanning the Review QR Code?",
@@ -679,6 +769,33 @@ export const ARTICLES = {
         },
         "Keep the information focused. Adding unnecessary data can make the QR code more complex without giving the person scanning it much additional value.",
       ],
+    },
+    {
+      "heading": "Create a Digital Business Card With a QR Code",
+      "blocks": [
+        "A vCard QR code can contain contact details such as a name, company, telephone number, email address, job title, and website.",
+        "Sample digital business card (demonstration data):",
+        {
+          "note": [
+            "Name: Alex Example",
+            "Company: Example Studio",
+            "Job title: Project Manager",
+            "Phone: +1 555 0100",
+            "Email: alex@example.com",
+            "Website: https://example.com"
+          ]
+        },
+        "After scanning, compatible phones may display a contact preview or offer an option to save the information.",
+        "Only include contact details that you intend to share publicly. Test the generated contact card on the devices your audience commonly uses, because support for individual contact fields can differ between applications.",
+        {
+          "links": [
+            {
+              "href": "/guides/qr-code-for-business/",
+              "label": "QR Codes for Business"
+            }
+          ]
+        }
+      ]
     },
     {
       heading: "Where Can You Use a vCard QR Code?",
@@ -912,16 +1029,27 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "Email QR Code for Customer Support",
-      blocks: [
-        "Support teams can use email QR codes to make it easier for customers to start a properly labeled request.",
-        "A code placed on a product might open an email with:",
-        { note: ["To: support@example.com", "Subject: Product Support Request"] },
-        "The message could include a short prompt such as:",
-        { note: "“Please describe the issue and include your order number.”" },
-        "The customer can change or add to the message before sending it.",
-        "This approach gives the user guidance without forcing them through a long form.",
-      ],
+      "heading": "Example: Customer Support Email QR Code",
+      "blocks": [
+        "An email QR code can prepare an email with the following information:",
+        {
+          "note": [
+            "Recipient: support@example.com",
+            "Subject: Product Support Request",
+            "Message: Hello, I would like help with my order."
+          ]
+        },
+        "A compatible email application can display these details in a new message. The person scanning the code can review or change the information before sending it.",
+        "Scanning the QR code does not automatically send an email.",
+        {
+          "links": [
+            {
+              "href": "/guides/qr-code-for-business/",
+              "label": "QR Codes for Business"
+            }
+          ]
+        }
+      ]
     },
     {
       heading: "Email QR Code for Feedback",
@@ -1169,21 +1297,29 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "Test Your SMS QR Code Before Printing",
-      blocks: [
-        "Phone platforms and QR readers can handle SMS instructions slightly differently, so testing is important.",
+      "heading": "Test Your SMS QR Code Before Publishing",
+      "blocks": [
+        "SMS QR codes can prepare a text message containing a destination number and an optional message.",
+        "Different operating systems and QR scanning applications may interpret SMS instructions differently. Test the code on compatible Android and iPhone devices before printing or distributing it.",
         "Before using the code publicly:",
         [
           "Confirm the phone number",
           "Check the country code",
           "Review the pre-filled message",
-          "Test the code on a real phone",
-          "Test more than one device when possible",
+          "Test on Android and iPhone",
           "Confirm that the SMS app opens correctly",
-          "Check the printed size and contrast",
+          "Check the printed size and contrast"
         ],
-        "If you plan a large print run, test a physical sample first.",
-      ],
+        "The recipient and message should appear correctly, and sending must remain under the user's control. Standard carrier messaging charges may apply.",
+        {
+          "links": [
+            {
+              "href": "/qr-code-generator-phone-number/",
+              "label": "Phone Number QR Code Generator"
+            }
+          ]
+        }
+      ]
     },
     {
       heading: "Can I Print an SMS QR Code?",
@@ -1366,12 +1502,20 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "Does Scanning the QR Code Call Immediately?",
-      blocks: [
-        "Normally, no.",
-        "A compatible phone generally recognizes the telephone information and opens or presents the call action. The user still confirms whether to make the call.",
-        "This gives the person scanning the QR code control over the action.",
-      ],
+      "heading": "What Happens When Someone Scans a Phone QR Code?",
+      "blocks": [
+        "A phone number QR code contains a telephone instruction recognized by compatible devices.",
+        "Scanning the code typically opens the phone dialer or presents a call confirmation option. The exact behavior depends on the device and scanner application.",
+        "Always verify the telephone number and country code before sharing the QR code. For public business materials, consider using a dedicated business or customer support number.",
+        {
+          "links": [
+            {
+              "href": "/sms-qr-code-generator/",
+              "label": "SMS QR Code Generator"
+            }
+          ]
+        }
+      ]
     },
     {
       heading: "Protect Your Personal Phone Number",
@@ -1593,14 +1737,32 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "Think About Image Privacy Before Sharing",
-      blocks: [
-        "An image QR code is designed to make a picture easier to access.",
-        "Do not use publicly distributed QR codes for private or sensitive images unless you understand who can access the destination.",
-        "Anyone who obtains the QR code may potentially be able to open the linked image.",
-        "For public materials, use images that you are comfortable sharing with the intended audience.",
-        "Also check how uploaded files are stored and retained by the service if privacy is important to your use case.",
-      ],
+      "heading": "Image Uploads and QR Code Privacy",
+      "blocks": [
+        "An image QR code normally contains a link that allows someone to view an image. The image itself is not embedded inside the QR pattern.",
+        "GenerateQRFast supports creating image QR codes from a compatible image URL or an optional image upload.",
+        {
+          "cards": [
+            {
+              "title": "Upload an image",
+              "body": [
+                "Supported formats: PNG, JPG, WebP, GIF, and SVG, up to 15 MB.",
+                "The image is encrypted in your browser before storage. Anyone who has the complete sharing link or QR code may be able to view the image."
+              ]
+            },
+            {
+              "title": "Paste an image URL",
+              "body": [
+                "Use an HTTPS link to an image that is already hosted online.",
+                "Nothing is uploaded. The QR code depends on that host and its sharing permissions."
+              ]
+            }
+          ]
+        },
+        {
+          "html": "Learn how uploads are stored in our <a href=\"/privacy-policy.html\">Privacy Policy</a>."
+        }
+      ]
     },
     {
       heading: "Optimize Images for Mobile Viewing",
@@ -1636,12 +1798,37 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "Does an Image QR Code Expire?",
-      blocks: [
-        "The QR pattern itself may continue to work, but the image destination also needs to remain available.",
-        "If the linked picture is deleted, moved, or becomes inaccessible, scanning the QR code may no longer display the intended image.",
-        "For QR codes that will remain in print for a long time, use a stable image destination and test it occasionally.",
-      ],
+      "heading": "Will My Image QR Code Expire?",
+      "blocks": [
+        "The static QR pattern does not have a built-in expiration date.",
+        "Uploaded images currently have no scheduled expiration, but continued access depends on storage availability, service policies, and the file remaining available. External image links depend on their respective hosting providers.",
+        "For long-term printed materials, consider using an image URL that you control and maintain."
+      ]
+    },
+    {
+      "heading": "Important Sharing Information",
+      "blocks": [
+        "Only upload images that you own or have permission to share. Do not upload confidential, unlawful, or infringing content.",
+        {
+          "html": "If you want to request removal of an uploaded image or report inappropriate content, contact GenerateQRFast through our <a href=\"/contact.html\">Contact page</a>."
+        },
+        {
+          "links": [
+            {
+              "href": "/privacy-policy.html",
+              "label": "Privacy Policy"
+            },
+            {
+              "href": "/contact.html",
+              "label": "Contact Us"
+            },
+            {
+              "href": "/terms.html",
+              "label": "Terms and Conditions"
+            }
+          ]
+        }
+      ]
     },
   ],
 
@@ -1655,15 +1842,14 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "How Does a Video QR Code Work?",
-      blocks: [
-        "A normal QR code does not act as a video player.",
-        "Instead, it usually stores the web address that leads to the video.",
-        "The process looks like this:",
-        { note: "Video → shareable link → QR code → scan → watch" },
-        "If you upload a video directly to a QR service, that service may first host the file or create a viewing page and then connect the QR code to that destination.",
-        "This approach allows much larger video files to be shared without trying to place all of the video data inside the QR pattern.",
-      ],
+      "heading": "How a Video QR Code Works",
+      "blocks": [
+        "A video QR code stores a link to a video rather than the entire video file.",
+        {
+          "note": "Video → shareable link → QR code → scan → watch"
+        },
+        "When someone scans the code, their device opens the encoded link. Video playback depends on internet access, the hosting service, file permissions, supported formats, and device compatibility."
+      ]
     },
     {
       heading: "How to Make a QR Code for a Video",
@@ -1837,13 +2023,28 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "Protect Private Video Content",
-      blocks: [
-        "Think about who will be able to scan your code.",
-        "A QR code printed publicly can potentially be scanned by anyone who sees it.",
-        "Avoid linking sensitive, confidential, personal, or internal videos through a publicly distributed code unless the destination itself has suitable access controls.",
-        "If the tool uploads and hosts videos for you, review its file storage and retention policies before using it for private material.",
-      ],
+      "heading": "Uploaded Videos and External Video Links",
+      "blocks": [
+        "You can create a QR code using a supported external video URL or an optional video upload.",
+        {
+          "cards": [
+            {
+              "title": "Upload a video",
+              "body": [
+                "Supported formats: MP4, WebM, and MOV, up to 50 MB.",
+                "Videos uploaded through our encrypted hosting feature are encrypted before storage. Anyone who obtains the complete sharing link may be able to access the video."
+              ]
+            },
+            {
+              "title": "Paste a video link",
+              "body": [
+                "Links from YouTube, Vimeo, Google Drive, or other external providers remain subject to those providers' availability and sharing permissions."
+              ]
+            }
+          ]
+        },
+        "Avoid linking sensitive, confidential, personal, or internal videos through a publicly distributed code unless the destination itself has suitable access controls."
+      ]
     },
     {
       heading: "Static vs Dynamic Video QR Codes",
@@ -1852,13 +2053,13 @@ export const ARTICLES = {
         "If that URL changes, you generally need to create a new QR code.",
         "A dynamic QR solution can use a managed redirect that may allow the destination video to be changed later without replacing the printed code.",
         "Dynamic functionality depends on the QR service you use.",
-        "If this tool creates only static codes, assume that changing the video destination will require a new QR code.",
+        "GenerateQRFast creates static codes, so changing the video destination requires a new QR code.",
       ],
     },
     {
-      heading: "Does a Video QR Code Expire?",
-      blocks: [
-        "The QR image itself may continue to scan for a long time, but the video destination must also remain available.",
+      "heading": "Does a Video QR Code Expire?",
+      "blocks": [
+        "The static QR pattern has no built-in expiration date. Uploaded files currently have no scheduled expiration, but uninterrupted hosting cannot be guaranteed.",
         "A code can stop being useful if:",
         [
           "The video is deleted",
@@ -1866,10 +2067,19 @@ export const ARTICLES = {
           "Sharing permissions change",
           "The hosting account is closed",
           "The file is moved",
-          "A temporary hosting link expires",
+          "A temporary hosting link expires"
         ],
-        "For QR codes printed on permanent materials, use a stable video destination and check it occasionally.",
-      ],
+        "For important printed campaigns, use a video destination you control and verify its availability periodically."
+      ]
+    },
+    {
+      "heading": "Responsible Video Sharing",
+      "blocks": [
+        "Only upload or share videos that you own or are authorized to distribute. Do not use this service to host illegal, harmful, private, or copyright-infringing material.",
+        {
+          "html": "<a href=\"/contact.html\">Contact us</a> if you need to report inappropriate content or request removal of a hosted file. Read our <a href=\"/privacy-policy.html\">Privacy Policy</a> to learn how uploads are handled."
+        }
+      ]
     },
     {
       heading: "Tips for a Better Video QR Code",
@@ -1894,37 +2104,36 @@ export const ARTICLES = {
 
   file: [
     {
-      heading: "What Is a File QR Code?",
-      blocks: [
-        "A file QR code is a QR code that opens a document when someone scans it. It contains a link to the file, so a compatible phone camera or QR scanner can open or download it in the browser.",
-        "It removes the need to email a document or type a long download link. This makes file QR codes useful when you want to connect printed materials with a document people can read on their phone.",
-        "For example, a business can add a QR code to a flyer that opens a full price list. A teacher can link a worksheet to a PDF of extra exercises, while an event organizer can share the full program as a document.",
-      ],
+      "heading": "Create a QR Code for a File",
+      "blocks": [
+        "A file QR code connects a physical or digital QR image to an online document. It can be used to share PDFs, presentations, brochures, instructions, and other supported resources.",
+        "The QR pattern stores the file's access link, not the complete document.",
+        "For example, a business can add a QR code to a flyer that opens a full price list. A teacher can link a worksheet to a PDF of extra exercises, while an event organizer can share the full program as a document."
+      ]
     },
     {
-      heading: "Upload a File or Paste a Link",
-      blocks: [
+      "heading": "Upload a File or Paste a Link",
+      "blocks": [
         "You can create a file QR code in two ways.",
         {
-          cards: [
+          "cards": [
             {
-              title: "Upload your file",
-              body: [
-                "The fastest option. Your file is encrypted in your browser and uploaded, and a private link to it goes into the QR code.",
-                "The link does not expire. Anyone with the QR code can open the file.",
-              ],
+              "title": "Option 1: Use your existing file link",
+              "body": [
+                "If your document is already hosted on your website or a supported cloud storage service, paste its accessible URL into the generator.",
+                "Verify that the sharing permissions allow your intended audience to access the document."
+              ]
             },
             {
-              title: "Paste a link",
-              body: [
-                "Upload your file to Google Drive, Dropbox, OneDrive, or your own website, make it public, and paste the link.",
-                "The QR code keeps working as long as that link stays online, so this is the best choice for printed materials.",
-              ],
-            },
-          ],
-        },
-        { note: "Printing your QR code? Paste a permanent link instead of uploading, so the code keeps working." },
-      ],
+              "title": "Option 2: Upload a file",
+              "body": [
+                "Supported files (PDF, Word, Excel, PowerPoint, TXT, CSV, RTF, ODT, ZIP and similar, up to 25 MB) can optionally be uploaded using our encrypted hosting feature. Files are encrypted in the browser before storage.",
+                "Anyone with the complete sharing link or QR code may be able to open the file. Do not use public sharing links for documents that require restricted access."
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       heading: "What Files Can You Share With a QR Code?",
@@ -1980,12 +2189,12 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "File QR Codes for Print and Digital Use",
-      blocks: [
+      "heading": "File QR Codes for Print and Digital Use",
+      "blocks": [
         "A file QR code is not limited to printed material.",
         "You can include it in presentations, digital displays, emails, social graphics, or other visual content where scanning is convenient.",
-        "For print, make sure the code is large and clear enough to scan, and use a permanent link rather than an upload. For digital use, avoid shrinking the image until the QR pattern becomes difficult to distinguish.",
-      ],
+        "For print, make sure the code is large and clear enough to scan, and prefer a file destination that you control. For digital use, avoid shrinking the image until the QR pattern becomes difficult to distinguish."
+      ]
     },
     {
       heading: "Can You Make a QR Code for Any File?",
@@ -1996,13 +2205,37 @@ export const ARTICLES = {
       ],
     },
     {
-      heading: "Does a File QR Code Expire?",
-      blocks: [
-        "The QR code itself does not expire, but it depends on the file link stored inside it.",
-        "If you upload your file here, the link does not expire.",
-        "If you paste your own link, the QR code keeps working as long as the file stays online at that address. If you delete the file, move it, or change its sharing settings, the code may still scan but will no longer open the document.",
-        "For long-term printed materials, use a stable link that you expect to keep active.",
-      ],
+      "heading": "File Availability and Expiration",
+      "blocks": [
+        "Static QR codes do not have built-in expiration dates. However, opening a document requires its destination link and hosting service to remain available.",
+        "Uploaded files currently have no scheduled expiration, but we cannot guarantee indefinite storage or uninterrupted access.",
+        "For important business documents and permanent printing, we recommend using a file destination that you control and maintain."
+      ]
+    },
+    {
+      "heading": "File Removal and Reporting",
+      "blocks": [
+        {
+          "html": "Only upload files that you own or have permission to distribute. If you wish to report inappropriate material or request removal of a hosted file, <a href=\"/contact.html\">contact GenerateQRFast</a>."
+        },
+        "Keep a separate backup of important documents rather than relying on a QR code as your only method of accessing them.",
+        {
+          "links": [
+            {
+              "href": "/blogs/how-to-make-a-qr-code-for-a-pdf/",
+              "label": "How to Make a QR Code for a PDF"
+            },
+            {
+              "href": "/privacy-policy.html",
+              "label": "Privacy Policy"
+            },
+            {
+              "href": "/terms.html",
+              "label": "Terms and Conditions"
+            }
+          ]
+        }
+      ]
     },
     {
       heading: "Should I Test My File QR Code Before Printing It?",

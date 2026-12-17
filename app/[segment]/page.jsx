@@ -9,9 +9,14 @@ import { TOOLS, getToolByDir } from '@/content/tools';
 import { LEGAL_PAGES } from '@/content/legal';
 import { getBlogByToolId } from '@/content/blogs';
 import { getArticle } from '@/content/articles';
+import JsonLd from '@/components/JsonLd';
+import { abs, breadcrumb, stripTags, ORGANIZATION } from '@/lib/structured-data';
 
 // Tools with an optional encrypted upload.
 const UPLOAD_TOOLS = new Set(['image', 'video', 'file']);
+
+const inlineLink =
+  'font-semibold text-brand-800 underline hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200';
 
 const LEGAL_BY_FILE = Object.fromEntries(LEGAL_PAGES.map((p) => [p.file, p]));
 
@@ -66,9 +71,36 @@ export default async function SegmentPage({ params }) {
 function ToolPageView({ tool }) {
   const blog = getBlogByToolId(tool.id);
   const article = getArticle(tool.id);
+  const url = abs(`/${tool.dir}/`);
 
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            '@type': 'WebPage',
+            '@id': url,
+            url,
+            name: tool.h1,
+            description: tool.description,
+            isPartOf: { '@id': abs('/#website') },
+            dateModified: tool.updated,
+          },
+          breadcrumb([{ name: tool.h1, path: `/${tool.dir}/` }]),
+          {
+            '@type': 'WebApplication',
+            name: tool.h1,
+            url,
+            description: tool.description,
+            applicationCategory: 'UtilitiesApplication',
+            operatingSystem: 'Any (runs in a web browser)',
+            browserRequirements: 'Requires JavaScript',
+            isAccessibleForFree: true,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+            publisher: ORGANIZATION,
+          },
+        ]}
+      />
       <section className="site-container pt-8 sm:pt-12">
         <nav className="text-sm text-ink-500" aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2">
@@ -106,24 +138,60 @@ function ToolPageView({ tool }) {
           </ol>
         </div>
         <div className="panel p-6">
-          <h2 className="section-title">Privacy</h2>
+          <h2 className="section-title">Privacy and Data Handling</h2>
           {UPLOAD_TOOLS.has(tool.id) ? (
             <>
-              <p className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium leading-relaxed text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
-                Anyone with this QR code can open the uploaded file, so share it with care.
-              </p>
+              <div className="mt-4 space-y-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
+                <p>
+                  <strong>Important:</strong> Only upload files that you own or have permission to share. Anyone who
+                  obtains the complete sharing link or QR code may be able to access the uploaded file. Do not upload
+                  confidential, unlawful, harmful, or copyright-infringing content.
+                </p>
+                <p>
+                  Uploaded files currently have no scheduled expiration, but continued availability cannot be
+                  guaranteed. Keep a separate backup of important files.
+                </p>
+              </div>
               <p className="mt-4 leading-relaxed text-ink-600 dark:text-ink-300">
-                Your file is encrypted in your browser before upload, and the key stays inside the QR link, so
-                GenerateQRFast cannot read it. The link does not expire. You can also paste your own link instead
-                (YouTube, Google Drive, Dropbox, or your website).
+                Uploaded files are encrypted in your browser before storage, and the decryption key stays inside the
+                QR link, so GenerateQRFast cannot read them. You can also paste your own link instead (YouTube, Google
+                Drive, Dropbox, or your website).
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
+                Read our{' '}
+                <Link className={inlineLink} href="/privacy-policy.html">
+                  Privacy Policy
+                </Link>{' '}
+                and{' '}
+                <Link className={inlineLink} href="/terms.html">
+                  Terms and Conditions
+                </Link>
+                . To report content or request removal of an uploaded file,{' '}
+                <Link className={inlineLink} href="/contact.html">
+                  contact us
+                </Link>
+                .
               </p>
             </>
           ) : (
-            <p className="mt-4 leading-relaxed text-ink-600 dark:text-ink-300">
-              Static QR codes generated here do not expire and do not depend on our servers. The encoded destination or
-              information must remain valid for the QR code to remain useful. Your inputs are processed in the browser
-              for generation.
-            </p>
+            <div className="mt-4 space-y-3 leading-relaxed text-ink-600 dark:text-ink-300">
+              <p>
+                Standard QR codes are generated directly in your browser. Information entered into supported URL, text,
+                Wi-Fi, contact, email, SMS, and phone number generators is processed locally for QR code creation.
+              </p>
+              <p>
+                Optional image, video, and file uploads use a separate encrypted hosting process, as described in our{' '}
+                <Link className={inlineLink} href="/privacy-policy.html">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+              <p>
+                A QR code is not an access-control mechanism. Anyone who can scan or decode a QR code may be able to view
+                the information it contains. Avoid sharing confidential information through publicly accessible QR
+                codes.
+              </p>
+            </div>
           )}
           {blog ? (
             <p className="mt-4">
@@ -165,9 +233,23 @@ function LegalPageView({ page }) {
   const toc = legalToc(page.content);
   const showToc = toc.length >= 4;
   const isContact = page.file === 'contact.html';
+  const isFaq = page.file === 'faq.html';
+  const faqs = isFaq
+    ? [...page.content.matchAll(/<summary>([\s\S]*?)<\/summary><div>([\s\S]*?)<\/div><\/details>/g)].map((m) => ({
+        '@type': 'Question',
+        name: stripTags(m[1]),
+        acceptedAnswer: { '@type': 'Answer', text: stripTags(m[2]) },
+      }))
+    : [];
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumb([{ name: page.heading, path: `/${page.file}` }]),
+          ...(faqs.length ? [{ '@type': 'FAQPage', mainEntity: faqs }] : []),
+        ]}
+      />
       <header className="blog-hero">
         <div className="site-container py-10 sm:py-12">
           <nav className="text-sm text-ink-500 dark:text-ink-400" aria-label="Breadcrumb">

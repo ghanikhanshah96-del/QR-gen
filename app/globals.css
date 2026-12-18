@@ -593,6 +593,25 @@
     @apply font-mono text-[13px] font-semibold text-brand-800 dark:text-brand-200;
   }
 
+  .blog-table {
+    @apply overflow-x-auto rounded-lg border;
+    border-color: var(--border);
+  }
+
+  .blog-table table {
+    @apply w-full min-w-[28rem] text-left text-sm;
+  }
+
+  .blog-table th {
+    @apply px-4 py-2.5 font-semibold text-ink-950 dark:text-white;
+    background: var(--surface-soft);
+  }
+
+  .blog-table td {
+    @apply border-t px-4 py-2.5 align-top;
+    border-color: var(--border);
+  }
+
   .blog-callout {
     @apply rounded-lg border-l-4 border-brand-500 bg-brand-50 px-4 py-3 text-brand-900 dark:bg-brand-950/60 dark:text-brand-100;
   }

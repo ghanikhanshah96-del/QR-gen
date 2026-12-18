@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "remove-upload": "node --env-file=.env.local scripts/remove-upload.mjs",
     "test": "node --test lib/**/*.test.js 2>/dev/null || node --test _archive/tests/unit/*.test.js"
   },
   "dependencies": {

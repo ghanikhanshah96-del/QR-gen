@@ -175,7 +175,7 @@ function EditorControls() {
               max="2048"
               step="32"
               defaultValue="512"
-              className="mt-2 w-full accent-brand-600"
+              className="mt-2 h-6 w-full cursor-pointer accent-brand-600"
             />
           </div>
           <div>
@@ -188,6 +188,7 @@ function EditorControls() {
             <input
               id="design-logo"
               type="file"
+              aria-label="Upload a logo image (PNG, JPG, WebP, or SVG)"
               accept="image/png,image/jpeg,image/webp,image/svg+xml"
               className="block w-full text-sm text-ink-700 file:mr-3 file:rounded-lg file:border-0 file:bg-ink-950 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white dark:text-ink-300 dark:file:bg-brand-600 dark:file:text-ink-950"
             />
@@ -199,14 +200,14 @@ function EditorControls() {
                 <label className="field-label" htmlFor="design-logo-size">
                   Logo size (%)
                 </label>
-                <input id="design-logo-size" type="range" min="12" max="28" defaultValue="22" className="w-full accent-brand-600" />
+                <input id="design-logo-size" type="range" min="12" max="28" defaultValue="22" className="h-6 w-full cursor-pointer accent-brand-600" />
                 <p className="field-hint">Kept small so phones can still read the code.</p>
               </div>
               <div>
                 <label className="field-label" htmlFor="design-logo-margin">
                   Logo margin
                 </label>
-                <input id="design-logo-margin" type="range" min="0" max="16" defaultValue="8" className="w-full accent-brand-600" />
+                <input id="design-logo-margin" type="range" min="0" max="16" defaultValue="8" className="h-6 w-full cursor-pointer accent-brand-600" />
               </div>
             </div>
             <button type="button" id="design-remove-logo" className="btn-secondary text-xs" hidden>
@@ -249,7 +250,7 @@ function PreviewPanel() {
               </button>
             </div>
             <p id="qr-device-note" className="text-xs text-ink-500 dark:text-ink-400">
-              Generated on your device. No account needed.
+              Create QR codes directly in your browser without an account.
             </p>
           </div>
           <p id="qr-privacy-note" className="text-center text-xs leading-relaxed text-ink-500 dark:text-ink-400" />

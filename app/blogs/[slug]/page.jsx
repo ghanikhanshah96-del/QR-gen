@@ -277,7 +277,7 @@ export default async function BlogPostPage({ params }) {
 
           <div className="min-w-0 space-y-5">
             <details className="panel p-4 lg:hidden">
-              <summary className="cursor-pointer text-sm font-semibold text-ink-900 dark:text-white">On this page</summary>
+              <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-ink-900 dark:text-white">On this page</summary>
               <div className="mt-3">
                 <TocList sections={sections} />
               </div>

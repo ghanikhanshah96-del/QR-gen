@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 
+
 // A route handler, not a page: it skips the root layout, so no Analytics or other
 // third-party script can load here and read the decryption key in the URL fragment.
 
@@ -28,6 +29,32 @@ const SCRIPT = `
     status.textContent = message;
     status.className = 'bad';
   };
+
+  // Renders an SVG inside <img> (where scripts never run) and returns a PNG blob, or null.
+  const svgToPng = (bytes) =>
+    new Promise((resolve) => {
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'image/svg+xml' }));
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, 2048 / Math.max(img.naturalWidth || 1024, img.naturalHeight || 1024));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round((img.naturalWidth || 1024) * scale));
+          canvas.height = Math.max(1, Math.round((img.naturalHeight || 1024) * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((png) => resolve(png), 'image/png');
+        } catch {
+          resolve(null);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve(null);
+      };
+      img.src = url;
+    });
 
   const id = location.pathname.split('/').filter(Boolean).pop();
   const key = location.hash.slice(1);
@@ -64,15 +91,24 @@ const SCRIPT = `
     save.download = meta.name;
     save.href = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
 
-    const preview = URL.createObjectURL(new Blob([bytes], { type }));
-    if (/^image\\/(png|jpeg|webp|gif|svg\\+xml)$/.test(type)) {
+    // SVG can carry scripts. It is drawn to a PNG first, so the preview (even if opened in its
+    // own tab) is a plain picture. Other types get a preview link only for images and video.
+    if (type === 'image/svg+xml') {
+      const png = await svgToPng(bytes);
+      if (png) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(png);
+        img.alt = meta.name;
+        show.append(img);
+      }
+    } else if (/^image\\/(png|jpeg|webp|gif)$/.test(type)) {
       const img = document.createElement('img');
-      img.src = preview;
+      img.src = URL.createObjectURL(new Blob([bytes], { type }));
       img.alt = meta.name;
       show.append(img);
     } else if (/^video\\/(mp4|webm|ogg|quicktime)$/.test(type)) {
       const video = document.createElement('video');
-      video.src = preview;
+      video.src = URL.createObjectURL(new Blob([bytes], { type }));
       video.controls = true;
       video.playsInline = true;
       show.append(video);
@@ -84,7 +120,21 @@ const SCRIPT = `
 })();
 `;
 
-export async function GET() {
+export async function GET(_request, { params }) {
+  const { id } = await params;
+  // Malformed links get a real 404 (not a 200 page that says "not found").
+  if (!/^[A-Za-z0-9_-]{22}$/.test(String(id))) {
+    return new Response('<!doctype html><title>File not found</title><meta name="robots" content="noindex, nofollow"><p>This file link is not valid. Scan the QR code again.</p>', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Content-Security-Policy': "default-src 'none'",
+      },
+    });
+  }
+
   const nonce = randomBytes(16).toString('base64');
 
   const html = `<!doctype html>

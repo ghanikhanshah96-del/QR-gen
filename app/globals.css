@@ -576,6 +576,9 @@
 
   .blog-prose ol > li::before {
     content: counter(blog-step);
+    /* Decorative: the <ol> already gives screen readers and text tools the number, so the badge
+       is hidden from them (no "1 1" double numbering). Browsers without this syntax keep the line above. */
+    content: counter(blog-step) / '';
     @apply absolute left-3 top-2.5 grid size-6 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white
       dark:bg-brand-500 dark:text-ink-950;
   }
